@@ -1,0 +1,19 @@
+# Operating-system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp
+*.log
+
+# Optional development tooling
+node_modules/
+coverage/
+playwright-report/
+test-results/
+.env
+.env.*

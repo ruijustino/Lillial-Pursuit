@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#382528">
+  <meta name="description" content="An unofficial Lily Aldrin birthday trivia game: 108 episode-specific questions, six categories and five computer-controlled friends. Play in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Lillial Pursuit — Lily’s Birthday">
+  <meta property="og:description" content="Pull up a chair and prove you know Lily better than the rest of the gang.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/touch-icon.png">
+  <title>Lillial Pursuit — Lily's Birthday</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <div class="tabletop" aria-hidden="true"></div>
+  <main class="home-shell" id="homeView" aria-labelledby="homeTitle">
+    <div class="home-topline">
+      <div class="home-bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="home-menu"><button id="homeHelp" class="ghost">How to play</button><button id="homeSettings" class="ghost">Settings</button></div>
+    </div>
+    <div class="home-layout">
+      <section class="invitation-stack" aria-label="Welcome to Lillial Pursuit">
+        <div class="invitation paper">
+          <div class="invitation-top"><span class="invitation-preface">You're invited!</span><div class="home-candles" aria-hidden="true"><span class="candle c1"></span><span class="candle c2"></span><span class="candle c3"></span></div></div>
+          <div class="home-title-lockup"><span aria-hidden="true" class="home-doodle doodle-left">✦</span><h1 id="homeTitle">Lillial<br><em>Pursuit</em></h1><span aria-hidden="true" class="home-doodle doodle-right">✿</span></div>
+          <div class="home-subtitle">Lily's birthday game</div>
+          <p class="home-description">Take a seat at the birthday table and prove you know Lily better than the rest of the gang.</p>
+          <div class="home-actions">
+            <button id="homeResume" class="primary home-play" hidden>Continue game <span aria-hidden="true">→</span></button>
+            <p id="homeSaveInfo" class="home-save-info" hidden></p>
+            <p id="homeStorageNotice" class="storage-notice" role="status" hidden>Browser storage is unavailable. You can play, but progress will not survive reopening the page.</p>
+            <button id="homeNew" class="primary home-play">New game <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="home-invitation-signoff">Happy birthday, Lily! <span aria-hidden="true">♡</span></div>
+        </div>
+      </section>
+      <aside class="home-party" aria-label="Birthday party guest list">
+        <div class="guest-note paper">
+          <h2>At the table tonight...</h2>
+          <ul class="guest-list" id="homeGuestList"></ul>
+          <p class="your-seat">+ a seat saved for you!</p>
+        </div>
+        <div class="home-game-note paper">
+          <h2>Know your Lily trivia?</h2>
+          <div class="home-category-stickers" id="homeCategories" aria-label="Six trivia categories"></div>
+          <p>108 episode-specific questions. Collect all six badges, then win the birthday challenge.</p>
+        </div>
+      </aside>
+    </div>
+    <footer class="home-footer"><span>Unofficial fan-made trivia • All nine seasons • Spoilers ahead</span><span class="release-version">v1.4.0</span></footer>
+  </main>
+  <main class="shell" id="gameView" hidden>
+    <header class="topbar">
+      <div class="birthday-banner">
+        <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <h1>Happy birthday, Lily!</h1>
+        <span class="banner-detail" aria-hidden="true">♡</span>
+      </div>
+      <div class="top-actions"><button id="homeBtn" class="ghost">Main menu</button><button id="helpBtn" class="ghost">How to play</button><button id="settingsBtn" class="ghost">Settings</button><button id="newBtn" class="ghost">New game</button></div>
+    </header>
+    <p id="gameStorageNotice" class="storage-notice game-storage-notice" role="status" hidden>Browser storage is unavailable. Your current game still works, but progress will not survive reopening the page.</p>
+    <section class="game-layout" aria-label="Game">
+      <aside class="scorecard">
+        <div class="guest-heading"><div class="round-pill" id="roundLabel">Round 1</div><div class="board-tag"><span></span><b id="turnBadge">Your turn</b></div><span id="scoreLead" class="hint">6 players</span></div>
+        <div id="players" class="players" aria-label="Scoreboard"></div>
+      </aside>
+      <section class="board-wrap" aria-label="Game board">
+        <div id="board" class="board" aria-label="Board spaces"></div>
+        <div class="board-bottom"><div id="legend" class="board-legend" aria-label="Question categories"></div><p id="boardHint">Roll the die to begin.</p></div>
+      </section>
+      <aside class="right-panel">
+        <section id="turnPanel" class="paper question-card" tabindex="-1" aria-label="Current turn"></section>
+        <section class="paper log-card"><div class="section-heading"><h2>Party notes</h2><button id="speedBtn" class="small-btn" title="Change computer turn speed">Speed: Normal</button></div><ol id="eventLog" class="event-log" aria-live="off"></ol></section>
+      </aside>
+    </section>
+    <footer><span>Unofficial fan-made trivia • All nine seasons • Spoilers ahead</span><span>Birthday edition · v1.4.0</span></footer>
+  </main>
+  <dialog id="modal" class="modal paper" aria-labelledby="modalTitle"><div id="modalBody"></div></dialog>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+  <noscript><p class="noscript-warning">JavaScript is required to play Lillial Pursuit. Enable it in your browser and refresh the page.</p></noscript>
+</body>
+</html>
